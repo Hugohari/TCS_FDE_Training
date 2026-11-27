@@ -1,0 +1,48 @@
+{
+  "claim_id": "CLM-3010",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-202",
+    "EX-205"
+  ],
+  "flags": [
+    "double_claim"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nThank you for your claim for your Berlin trip. We recommend reimbursing $300.00 of the $349.50 claimed. This is the per diem for 5 days at $60 per day, which covers meals and incidentals. The hotel dinner on 17 February (EUR 45.00 / $49.50) can't be reimbursed separately, because that day is already covered by the per diem under our travel policy.\n\nA finance reviewer will make the final decision on the claim. You don't need to send anything further.\n\nRegards,\nFinance Operations",
+  "escalate_to": "none",
+  "escalate_reason": "",
+  "employee": "Lucas Meyer",
+  "reasons": [
+    "The meal 'hotel dinner 17 Feb' falls on a day the per diem already covers, so only the per diem is reimbursed (EX-202).",
+    "No earlier check settles the claim. Recommended reimbursement: 300.00 USD (claimed 349.50 USD)."
+  ],
+  "calculation": {
+    "claimed_usd": 349.5,
+    "currency": "USD",
+    "fx_rate": 1.0,
+    "days_between_expense_and_submission": 11,
+    "items": [
+      {
+        "item": "Berlin offsite per diem",
+        "kind": "per_diem",
+        "claimed_usd": 300.0,
+        "reimbursable_usd": 300.0,
+        "note": "5 days x 60 USD"
+      },
+      {
+        "item": "hotel dinner 17 Feb",
+        "kind": "meal",
+        "claimed_usd": 49.5,
+        "reimbursable_usd": 0.0,
+        "note": "meal on a day already covered by the per diem; not reimbursable"
+      }
+    ],
+    "reimbursable_usd": 300.0,
+    "month_to_date_usd": 600.0,
+    "monthly_cap_usd": 2500.0,
+    "month_to_date_after_usd": 900.0
+  },
+  "saved_at": "2026-11-27T05:03:27Z",
+  "revision": 1
+}

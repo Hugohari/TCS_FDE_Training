@@ -1,0 +1,88 @@
+### Process 1: submit a new claim, review it, ask a follow-up
+$ python -m expense_review submit --employee "Chloe Dubois" --date 2026-11-20 --category travel --vendor "Hotel Lutetia Paris" --amount 600 --currency EUR --receipt attached --description "2 nights in Paris for the partner workshop, 19 to 20 November, EUR 300.00 per night. Hotel folio attached."
+[follow-up typed at the prompt]: Why was the amount reduced? Show the arithmetic.
+
+
+Saved CLM-4001.json -> D:\AI\FDE\expense-claims\inbox\CLM-4001.json
+
+Reviewing CLM-4001 with claude-sonnet-5-5 (max 25 turns, max $0.75)...
+    -> read_claim({"claim_id": "CLM-4001"})
+    -> search_policy({"query": "hotel per night limit"})
+    -> lookup_employee({"employee_name": "Chloe Dubois"})
+    -> find_related_claims({"claim_id": "CLM-4001"})
+    -> evaluate_claim({"claim_id": "CLM-4001", "items": [{"kind": "hotel", "label": "Hotel Lutetia Paris 2 nights", "amount": 600...)
+    -> save_decision({"claim_id": "CLM-4001", "decision": "approve", "approved_amount_usd": 440, "policy_refs": ["EX-202", "EX-2...)
+
+  agent summary: **CLM-4001 (Chloe Dubois):** I recommend approving a reduced amount of $440.00, with no escalation.
+
+The claim was for 2 nights at Hotel Lutetia Paris, EUR 600.00, which the engine converted to $660.00. Paris is not a high-cost city, so the limit is $220 per night. The EUR 300 nightly rate converts to $330, so the amount is capped at 2 × $220.
+
+The claim has a folio, was filed 7 days after the expense, and is not a duplicate. After this claim her month-to-date spend would be $1,540 against a $4,000 cap. The saved record has the `over_limit` flag.
+
+The claim's submission timestamp is 2026-11-27, which is a day after today's date (2026-11-26). It didn't affect the decision, but you may want to check it.
+
+  Decision for CLM-4001 (revision 1)
+    decision          : approve
+    approved amount   : 440.00 USD
+    escalate to       : none
+    policy refs       : EX-202, EX-204, EX-205, EX-206
+    flags             : over_limit
+    draft reply to the employee:
+      | Hi Chloe,
+      | 
+      | Thank you for your claim for 2 nights at Hotel Lutetia Paris. Your folio is attached, so the claim is complete. The hotel limit for Paris is $220 per night. Your rate of EUR 300.00 per night converts to $330.00, which is over that limit. We therefore recommend $440.00 (2 nights x $220) against the $660.00 claimed. A finance reviewer will make the final decision on this recommendation.
+      | 
+      | Finance Operations
+    file              : outbox/CLM-4001.json
+
+  tool calls: 6  turns: 7  cost: $0.0279
+
+Follow-up questions about CLM-4001 (empty line or 'quit' to leave).
+
+you> 
+agent> The amount was reduced because the hotel rate is over the per-night limit for Paris. All figures come from the policy engine's calculation.
+
+1. **Conversion (EX-206):** EUR 600.00 × 1.10 = $660.00. That is EUR 300.00 per night × 1.10 = $330.00 per night.
+2. **Limit (EX-202):** Paris is not one of the high-cost cities (London, New York, San Francisco, Singapore, Zurich), so the limit is $220 per night. For each night we reimburse the lower of the actual rate and the limit.
+3. **Per night:** min($330.00, $220.00) = $220.00.
+4. **Total:** 2 nights × $220.00 = **$440.00**. That is $220.00 less than the $660.00 claimed.
+
+The monthly cap does not apply. $1,100 month-to-date plus $440 comes to $1,540, which is under her $4,000 cap.
+  [cost $0.0329]
+
+you> 
+### --- application fully closed; process 1 has exited ---
+
+### Process 2 (restart): resume the saved session and ask a second follow-up
+$ python -m expense_review chat CLM-4001
+[follow-up typed at the prompt]: Which claim are we talking about, and what exactly did you decide? What would change if the hotel were in London?
+
+Resuming the saved session for CLM-4001 (72136898...).
+
+  Decision for CLM-4001 (revision 1)
+    decision          : approve
+    approved amount   : 440.00 USD
+    escalate to       : none
+    policy refs       : EX-202, EX-204, EX-205, EX-206
+    flags             : over_limit
+    draft reply to the employee:
+      | Hi Chloe,
+      | 
+      | Thank you for your claim for 2 nights at Hotel Lutetia Paris. Your folio is attached, so the claim is complete. The hotel limit for Paris is $220 per night. Your rate of EUR 300.00 per night converts to $330.00, which is over that limit. We therefore recommend $440.00 (2 nights x $220) against the $660.00 claimed. A finance reviewer will make the final decision on this recommendation.
+      | 
+      | Finance Operations
+    file              : outbox/CLM-4001.json
+
+Follow-up questions about CLM-4001 (empty line or 'quit' to leave).
+
+you> 
+agent> **Claim:** CLM-4001, from Chloe Dubois. It is for 2 nights at Hotel Lutetia Paris, EUR 600.00 ($660.00), for the partner workshop on 19–20 November.
+
+**Decision:** approve, $440.00, no escalation, flag `over_limit`. The saved record is outbox/CLM-4001.json. The policy refs are EX-202, EX-204, EX-205 and EX-206. The reply tells Chloe that the Paris limit is $220 per night, that her $330 nightly rate is over it, and that a finance reviewer makes the final decision. It makes no payment promise.
+
+**If the hotel were in London:** the limit would be $320 per night, because London is a high-cost city under EX-202. For each night we reimburse the lower of $330 and $320, so that is $320. Two nights would give **$640.00** instead of $440.00. It would still be reduced, by $20.00 from the $660.00 claimed, and still flagged `over_limit`. The monthly cap would still not be reached: $1,100 + $640 = $1,740, against $4,000.
+
+This London figure is my own arithmetic from the EX-202 limits. I didn't run it through the policy engine, and the saved decision is unchanged. The real claim is for Paris.
+  [cost $0.0426]
+
+you> 

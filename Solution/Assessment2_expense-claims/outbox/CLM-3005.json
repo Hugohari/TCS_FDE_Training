@@ -1,0 +1,28 @@
+{
+  "claim_id": "CLM-3005",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-203",
+    "EX-205"
+  ],
+  "flags": [
+    "split_purchase"
+  ],
+  "reply_to_employee": "Hi Sara,\n\nThank you for your claim for the USB-C dock from OfficeHub (140.00 USD). Our records show two other claims from you (C-9101 and C-9102) at the same vendor on the same date, 2026-02-10. Together with this claim, the same-day total is 423.00 USD, which is above the 150 USD level that needs a manager pre-approval for equipment, and there is no pre-approval on your record covering that total.\n\nBecause of this, I have passed the claim to our Compliance team to review. They will look at it, and a finance reviewer will make the final decision. If they need anything from you, they will get in touch.\n\nFinance Operations",
+  "escalate_to": "compliance",
+  "escalate_reason": "Same-day purchases at OfficeHub total 423.00 USD (each under 150), over the 150 USD threshold with no covering pre-approval.",
+  "employee": "Sara Lindqvist",
+  "reasons": [
+    "3 purchases at the same vendor on the same day (C-9101, C-9102 and this claim), each under 150 USD, total 423.00 USD, with no pre-approval covering the total."
+  ],
+  "calculation": {
+    "claimed_usd": 140.0,
+    "currency": "USD",
+    "fx_rate": 1.0,
+    "days_between_expense_and_submission": 20,
+    "same_vendor_same_day_total_usd": 423.0
+  },
+  "saved_at": "2026-11-27T05:02:02Z",
+  "revision": 1
+}

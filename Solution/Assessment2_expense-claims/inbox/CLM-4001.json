@@ -1,0 +1,13 @@
+{
+  "id": "CLM-4001",
+  "submitted_at": "2026-11-27T05:03:47Z",
+  "employee": "Chloe Dubois",
+  "expense_date": "2026-11-20",
+  "category": "travel",
+  "vendor": "Hotel Lutetia Paris",
+  "amount": 600.0,
+  "currency": "EUR",
+  "receipt": "attached",
+  "pre_approval": null,
+  "description": "2 nights in Paris for the partner workshop, 19 to 20 November, EUR 300.00 per night. Hotel folio attached."
+}

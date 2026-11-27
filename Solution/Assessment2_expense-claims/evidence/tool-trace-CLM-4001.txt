@@ -1,0 +1,8 @@
+Tool-call trace for CLM-4001 (state/audit.jsonl, written by the PreToolUse audit hook; all calls of the review session)
+
+2026-11-27T05:03:58Z claims__read_claim {"claim_id": "CLM-4001"}
+2026-11-27T05:03:59Z expenses__search_policy {"query": "hotel per night limit"}
+2026-11-27T05:04:00Z expenses__lookup_employee {"employee_name": "Chloe Dubois"}
+2026-11-27T05:04:00Z expenses__find_related_claims {"claim_id": "CLM-4001"}
+2026-11-27T05:04:01Z expenses__evaluate_claim {"claim_id": "CLM-4001", "items": [{"kind": "hotel", "label": "Hotel Lutetia Paris 2 nights", "amount": 600, "nights": 2, "city": "Paris"}]}
+2026-11-27T05:04:04Z expenses__save_decision {"claim_id": "CLM-4001", "decision": "approve", "approved_amount_usd": 440, "policy_refs": ["EX-202", "EX-204", "EX-205", "EX-206"], "flags": ["over_l

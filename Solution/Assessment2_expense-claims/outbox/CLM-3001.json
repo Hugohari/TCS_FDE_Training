@@ -1,0 +1,39 @@
+{
+  "claim_id": "CLM-3001",
+  "decision": "approve",
+  "approved_amount_usd": 198.0,
+  "policy_refs": [
+    "EX-201",
+    "EX-204",
+    "EX-205"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Daniel, thank you for your claim for the lunch at Bistro 44 with your guests from Acme Corp. The meal is within the business meal limit for three people, the attendees and business purpose are stated, and the receipt is attached. We are recommending the full amount of $198.00. A finance reviewer will make the final decision. Finance Operations",
+  "escalate_to": "none",
+  "escalate_reason": "",
+  "employee": "Daniel Okafor",
+  "reasons": [
+    "No earlier check settles the claim. Recommended reimbursement: 198.00 USD (claimed 198.00 USD)."
+  ],
+  "calculation": {
+    "claimed_usd": 198.0,
+    "currency": "USD",
+    "fx_rate": 1.0,
+    "days_between_expense_and_submission": 4,
+    "items": [
+      {
+        "item": "client lunch",
+        "kind": "meal",
+        "claimed_usd": 198.0,
+        "reimbursable_usd": 198.0,
+        "note": "3 people x 75 = cap 225 USD; 198.00 USD after alcohol"
+      }
+    ],
+    "reimbursable_usd": 198.0,
+    "month_to_date_usd": 400.0,
+    "monthly_cap_usd": 1500.0,
+    "month_to_date_after_usd": 598.0
+  },
+  "saved_at": "2026-11-27T05:00:35Z",
+  "revision": 1
+}

@@ -1,0 +1,42 @@
+{
+  "claim_id": "CLM-4001",
+  "decision": "approve",
+  "approved_amount_usd": 440.0,
+  "policy_refs": [
+    "EX-202",
+    "EX-204",
+    "EX-205",
+    "EX-206"
+  ],
+  "flags": [
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Chloe,\n\nThank you for your claim for 2 nights at Hotel Lutetia Paris. Your folio is attached, so the claim is complete. The hotel limit for Paris is $220 per night. Your rate of EUR 300.00 per night converts to $330.00, which is over that limit. We therefore recommend $440.00 (2 nights x $220) against the $660.00 claimed. A finance reviewer will make the final decision on this recommendation.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalate_reason": "",
+  "employee": "Chloe Dubois",
+  "reasons": [
+    "No earlier check settles the claim. Recommended reimbursement: 440.00 USD (claimed 660.00 USD)."
+  ],
+  "calculation": {
+    "claimed_usd": 660.0,
+    "currency": "EUR",
+    "fx_rate": 1.1,
+    "days_between_expense_and_submission": 7,
+    "items": [
+      {
+        "item": "Hotel Lutetia Paris 2 nights",
+        "kind": "hotel",
+        "claimed_usd": 660.0,
+        "reimbursable_usd": 440.0,
+        "note": "2 nights x min(330.00, 220) in Paris"
+      }
+    ],
+    "reimbursable_usd": 440.0,
+    "month_to_date_usd": 1100.0,
+    "monthly_cap_usd": 4000.0,
+    "month_to_date_after_usd": 1540.0
+  },
+  "saved_at": "2026-11-27T05:04:04Z",
+  "revision": 1
+}
